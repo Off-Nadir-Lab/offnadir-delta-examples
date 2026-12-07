@@ -1,8 +1,9 @@
 # Off-Nadir Delta — examples
 
-Runnable examples for the [Off-Nadir Delta](https://offnadir-delta.com) event-intelligence
-API and MCP server: live, geolocated and source-linked world events, enriched with satellite
-observability and collection recommendations.
+Runnable examples for [Off-Nadir Delta](https://offnadir-delta.com), an AI-ready OSINT and
+satellite GEOINT platform: evidence for the next decision. They call its REST API and MCP server:
+live, geolocated and source-linked world events, enriched with satellite observability and
+collection recommendations.
 
 These are the same example programs shipped with the official Python SDK, kept in sync with it.
 
@@ -34,6 +35,22 @@ curl -H "Authorization: Bearer $OFFNADIR_DELTA_API_KEY" https://offnadir-delta.c
 | [`python/webhook_receiver.py`](python/webhook_receiver.py) | Receive watch notifications on your own endpoint and verify each delivery. |
 
 Run any of them with `python python/<file>`.
+
+## Agent Skills
+
+Skills for agents that use the Off-Nadir Delta MCP server and read Agent Skills (`SKILL.md`
+folders), such as Claude Code. Each folder is one skill: a `SKILL.md` with the order to call the tools and the
+shape of the answer, and `source-policy.md`, which keeps what is confirmed apart from what
+is only reported.
+
+| Skill | What it does |
+|---|---|
+| [`skills/geopolitical-risk`](skills/geopolitical-risk) | Builds a sourced picture of conflict and security events in a country or area over a time window with the Off-Nadir Delta MCP tools — what happened, what changed, who is said to be responsible, and how sure the record is. |
+| [`skills/maritime-intelligence`](skills/maritime-intelligence) | Answers questions about incidents at sea, ports, straits and warships with the Off-Nadir Delta MCP tools — what happened, where, which ships, what changed, and what is confirmed versus only reported. |
+| [`skills/satellite-evidence`](skills/satellite-evidence) | Works out whether a satellite could check a reported event, what imagery the free catalog already holds before and after it, and when the place can next be imaged, with the Off-Nadir Delta MCP tools. |
+
+Copy a folder into your agent's skills folder (for Claude Code, `~/.claude/skills/`), with the
+MCP server connected: https://offnadir-delta.com/docs/mcp
 
 ## The same workflows in other surfaces
 
